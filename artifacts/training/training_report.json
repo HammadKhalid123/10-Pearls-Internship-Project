@@ -1,0 +1,455 @@
+{
+  "trained_at_utc": "2026-12-06T18:22:08.480053+00:00",
+  "train_rows": 1114,
+  "val_rows": 279,
+  "feature_count": 41,
+  "metrics": {
+    "aqi": {
+      "best_model": "ridge",
+      "best_family": "classical_ml",
+      "models": {
+        "naive_24h": {
+          "rmse": 41.9852,
+          "mae": 33.362,
+          "r2": 0.0398
+        },
+        "sarimax": {
+          "family": "statistical",
+          "rmse": 227.4775,
+          "mae": 211.4746,
+          "r2": -27.1873,
+          "beats_baseline": false,
+          "rmse_improvement_vs_baseline_pct": -441.8
+        },
+        "ridge": {
+          "family": "classical_ml",
+          "rmse": 45.6241,
+          "mae": 37.2243,
+          "r2": -0.1339,
+          "beats_baseline": false,
+          "rmse_improvement_vs_baseline_pct": -8.67
+        },
+        "random_forest": {
+          "family": "classical_ml",
+          "rmse": 68.8275,
+          "mae": 58.3357,
+          "r2": -1.5805,
+          "beats_baseline": false,
+          "rmse_improvement_vs_baseline_pct": -63.93
+        },
+        "lstm": {
+          "family": "deep_learning",
+          "rmse": 92.088,
+          "mae": 81.2359,
+          "r2": -3.6194,
+          "beats_baseline": false,
+          "rmse_improvement_vs_baseline_pct": -119.33
+        }
+      }
+    },
+    "temperature": {
+      "best_model": "random_forest",
+      "best_family": "classical_ml",
+      "models": {
+        "naive_24h": {
+          "rmse": 0.8875,
+          "mae": 0.629,
+          "r2": 0.9359
+        },
+        "sarimax": {
+          "family": "statistical",
+          "rmse": 1.6463,
+          "mae": 1.467,
+          "r2": 0.7794,
+          "beats_baseline": false,
+          "rmse_improvement_vs_baseline_pct": -85.5
+        },
+        "ridge": {
+          "family": "classical_ml",
+          "rmse": 1.1796,
+          "mae": 0.8775,
+          "r2": 0.8868,
+          "beats_baseline": false,
+          "rmse_improvement_vs_baseline_pct": -32.91
+        },
+        "random_forest": {
+          "family": "classical_ml",
+          "rmse": 0.833,
+          "mae": 0.5975,
+          "r2": 0.9435,
+          "beats_baseline": true,
+          "rmse_improvement_vs_baseline_pct": 6.14
+        },
+        "lstm": {
+          "family": "deep_learning",
+          "rmse": 2.6082,
+          "mae": 1.9984,
+          "r2": 0.4464,
+          "beats_baseline": false,
+          "rmse_improvement_vs_baseline_pct": -193.88
+        }
+      }
+    },
+    "precipitation": {
+      "best_model": "lstm",
+      "best_family": "deep_learning",
+      "models": {
+        "naive_24h": {
+          "rmse": 0.1344,
+          "mae": 0.028,
+          "r2": -0.7354
+        },
+        "sarimax": {
+          "family": "statistical",
+          "rmse": 0.1033,
+          "mae": 0.0165,
+          "r2": -0.0261,
+          "beats_baseline": true,
+          "rmse_improvement_vs_baseline_pct": 23.14
+        },
+        "ridge": {
+          "family": "classical_ml",
+          "rmse": 0.1046,
+          "mae": 0.0226,
+          "r2": -0.0511,
+          "beats_baseline": true,
+          "rmse_improvement_vs_baseline_pct": 22.17
+        },
+        "random_forest": {
+          "family": "classical_ml",
+          "rmse": 0.1018,
+          "mae": 0.0406,
+          "r2": 0.0039,
+          "beats_baseline": true,
+          "rmse_improvement_vs_baseline_pct": 24.26
+        },
+        "lstm": {
+          "family": "deep_learning",
+          "rmse": 0.1009,
+          "mae": 0.0228,
+          "r2": 0.0216,
+          "beats_baseline": true,
+          "rmse_improvement_vs_baseline_pct": 24.93
+        }
+      }
+    },
+    "humidity": {
+      "best_model": "random_forest",
+      "best_family": "classical_ml",
+      "models": {
+        "naive_24h": {
+          "rmse": 6.4929,
+          "mae": 4.3584,
+          "r2": 0.8109
+        },
+        "sarimax": {
+          "family": "statistical",
+          "rmse": 20.8975,
+          "mae": 16.8878,
+          "r2": -0.9594,
+          "beats_baseline": false,
+          "rmse_improvement_vs_baseline_pct": -221.85
+        },
+        "ridge": {
+          "family": "classical_ml",
+          "rmse": 13.3354,
+          "mae": 10.776,
+          "r2": 0.2021,
+          "beats_baseline": false,
+          "rmse_improvement_vs_baseline_pct": -105.38
+        },
+        "random_forest": {
+          "family": "classical_ml",
+          "rmse": 9.5966,
+          "mae": 7.6166,
+          "r2": 0.5868,
+          "beats_baseline": false,
+          "rmse_improvement_vs_baseline_pct": -47.8
+        },
+        "lstm": {
+          "family": "deep_learning",
+          "rmse": 11.8831,
+          "mae": 9.4082,
+          "r2": 0.3664,
+          "beats_baseline": false,
+          "rmse_improvement_vs_baseline_pct": -83.02
+        }
+      }
+    },
+    "uv_index": {
+      "best_model": "sarimax",
+      "best_family": "statistical",
+      "models": {
+        "naive_24h": {
+          "rmse": 0.2979,
+          "mae": 0.1088,
+          "r2": 0.899
+        },
+        "sarimax": {
+          "family": "statistical",
+          "rmse": 0.3287,
+          "mae": 0.1813,
+          "r2": 0.877,
+          "beats_baseline": false,
+          "rmse_improvement_vs_baseline_pct": -10.34
+        },
+        "ridge": {
+          "family": "classical_ml",
+          "rmse": 0.3541,
+          "mae": 0.1764,
+          "r2": 0.8573,
+          "beats_baseline": false,
+          "rmse_improvement_vs_baseline_pct": -18.87
+        },
+        "random_forest": {
+          "family": "classical_ml",
+          "rmse": 0.3326,
+          "mae": 0.1477,
+          "r2": 0.874,
+          "beats_baseline": false,
+          "rmse_improvement_vs_baseline_pct": -11.65
+        },
+        "lstm": {
+          "family": "deep_learning",
+          "rmse": 0.4191,
+          "mae": 0.2262,
+          "r2": 0.8001,
+          "beats_baseline": false,
+          "rmse_improvement_vs_baseline_pct": -40.68
+        }
+      }
+    },
+    "wind_speed": {
+      "best_model": "ridge",
+      "best_family": "classical_ml",
+      "models": {
+        "naive_24h": {
+          "rmse": 0.5874,
+          "mae": 0.4589,
+          "r2": -0.1935
+        },
+        "sarimax": {
+          "family": "statistical",
+          "rmse": 0.8242,
+          "mae": 0.6408,
+          "r2": -1.3503,
+          "beats_baseline": false,
+          "rmse_improvement_vs_baseline_pct": -40.31
+        },
+        "ridge": {
+          "family": "classical_ml",
+          "rmse": 0.5966,
+          "mae": 0.483,
+          "r2": -0.2313,
+          "beats_baseline": false,
+          "rmse_improvement_vs_baseline_pct": -1.57
+        },
+        "random_forest": {
+          "family": "classical_ml",
+          "rmse": 1.1934,
+          "mae": 0.9904,
+          "r2": -3.9275,
+          "beats_baseline": false,
+          "rmse_improvement_vs_baseline_pct": -103.17
+        },
+        "lstm": {
+          "family": "deep_learning",
+          "rmse": 0.7628,
+          "mae": 0.6199,
+          "r2": -1.013,
+          "beats_baseline": false,
+          "rmse_improvement_vs_baseline_pct": -29.86
+        }
+      }
+    },
+    "wind_dir_sin": {
+      "best_model": "sarimax",
+      "best_family": "statistical",
+      "models": {
+        "naive_24h": {
+          "rmse": 0.9155,
+          "mae": 0.7019,
+          "r2": -0.8056
+        },
+        "sarimax": {
+          "family": "statistical",
+          "rmse": 0.7346,
+          "mae": 0.6581,
+          "r2": -0.1627,
+          "beats_baseline": true,
+          "rmse_improvement_vs_baseline_pct": 19.76
+        },
+        "ridge": {
+          "family": "classical_ml",
+          "rmse": 0.8122,
+          "mae": 0.7059,
+          "r2": -0.4214,
+          "beats_baseline": true,
+          "rmse_improvement_vs_baseline_pct": 11.28
+        },
+        "random_forest": {
+          "family": "classical_ml",
+          "rmse": 0.7397,
+          "mae": 0.6512,
+          "r2": -0.1787,
+          "beats_baseline": true,
+          "rmse_improvement_vs_baseline_pct": 19.2
+        },
+        "lstm": {
+          "family": "deep_learning",
+          "rmse": 1.0218,
+          "mae": 0.8885,
+          "r2": -1.2495,
+          "beats_baseline": false,
+          "rmse_improvement_vs_baseline_pct": -11.61
+        }
+      }
+    },
+    "wind_dir_cos": {
+      "best_model": "ridge",
+      "best_family": "classical_ml",
+      "models": {
+        "naive_24h": {
+          "rmse": 0.7171,
+          "mae": 0.5448,
+          "r2": -0.3313
+        },
+        "sarimax": {
+          "family": "statistical",
+          "rmse": 0.6275,
+          "mae": 0.5401,
+          "r2": -0.0192,
+          "beats_baseline": true,
+          "rmse_improvement_vs_baseline_pct": 12.49
+        },
+        "ridge": {
+          "family": "classical_ml",
+          "rmse": 0.5596,
+          "mae": 0.4504,
+          "r2": 0.1893,
+          "beats_baseline": true,
+          "rmse_improvement_vs_baseline_pct": 21.96
+        },
+        "random_forest": {
+          "family": "classical_ml",
+          "rmse": 0.6506,
+          "mae": 0.5521,
+          "r2": -0.0959,
+          "beats_baseline": true,
+          "rmse_improvement_vs_baseline_pct": 9.27
+        },
+        "lstm": {
+          "family": "deep_learning",
+          "rmse": 0.6024,
+          "mae": 0.4906,
+          "r2": 0.0605,
+          "beats_baseline": true,
+          "rmse_improvement_vs_baseline_pct": 15.99
+        }
+      }
+    },
+    "rain_probability": {
+      "best_model": "random_forest_classifier",
+      "best_family": "classical_ml",
+      "models": {
+        "naive_24h": {
+          "rmse": 0.2074,
+          "mae": 0.043,
+          "r2": -0.5443
+        },
+        "random_forest_classifier": {
+          "family": "classical_ml",
+          "rmse": 0.2032,
+          "mae": 0.1323,
+          "r2": -0.483,
+          "beats_baseline": true,
+          "rmse_improvement_vs_baseline_pct": 2.03
+        }
+      }
+    }
+  },
+  "registry_decisions": {
+    "aqi": {
+      "metric": "aqi",
+      "candidate_model": "ridge",
+      "candidate_family": "classical_ml",
+      "candidate_rmse": 45.6241,
+      "previous_champion_rmse": null,
+      "replaced_champion": true,
+      "uploaded_to_hopsworks": true
+    },
+    "temperature": {
+      "metric": "temperature",
+      "candidate_model": "random_forest",
+      "candidate_family": "classical_ml",
+      "candidate_rmse": 0.833,
+      "previous_champion_rmse": null,
+      "replaced_champion": true,
+      "uploaded_to_hopsworks": true
+    },
+    "precipitation": {
+      "metric": "precipitation",
+      "candidate_model": "lstm",
+      "candidate_family": "deep_learning",
+      "candidate_rmse": 0.1009,
+      "previous_champion_rmse": null,
+      "replaced_champion": true,
+      "uploaded_to_hopsworks": true
+    },
+    "humidity": {
+      "metric": "humidity",
+      "candidate_model": "random_forest",
+      "candidate_family": "classical_ml",
+      "candidate_rmse": 9.5966,
+      "previous_champion_rmse": null,
+      "replaced_champion": true,
+      "uploaded_to_hopsworks": true
+    },
+    "uv_index": {
+      "metric": "uv_index",
+      "candidate_model": "sarimax",
+      "candidate_family": "statistical",
+      "candidate_rmse": 0.3287,
+      "previous_champion_rmse": null,
+      "replaced_champion": true,
+      "uploaded_to_hopsworks": true
+    },
+    "wind_speed": {
+      "metric": "wind_speed",
+      "candidate_model": "ridge",
+      "candidate_family": "classical_ml",
+      "candidate_rmse": 0.5966,
+      "previous_champion_rmse": null,
+      "replaced_champion": true,
+      "uploaded_to_hopsworks": true
+    },
+    "wind_dir_sin": {
+      "metric": "wind_dir_sin",
+      "candidate_model": "sarimax",
+      "candidate_family": "statistical",
+      "candidate_rmse": 0.7346,
+      "previous_champion_rmse": null,
+      "replaced_champion": true,
+      "uploaded_to_hopsworks": true
+    },
+    "wind_dir_cos": {
+      "metric": "wind_dir_cos",
+      "candidate_model": "ridge",
+      "candidate_family": "classical_ml",
+      "candidate_rmse": 0.5596,
+      "previous_champion_rmse": null,
+      "replaced_champion": true,
+      "uploaded_to_hopsworks": true
+    },
+    "rain_flag": {
+      "metric": "rain_flag",
+      "candidate_model": "random_forest_classifier",
+      "candidate_family": "classical_ml",
+      "candidate_rmse": 0.2032,
+      "previous_champion_rmse": null,
+      "replaced_champion": true,
+      "uploaded_to_hopsworks": true
+    }
+  },
+  "wind_direction_angular_mae_deg": 61.45
+}

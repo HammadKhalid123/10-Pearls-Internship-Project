@@ -1,0 +1,51 @@
+name: Daily & Drift-Triggered Model Training
+
+on:
+  schedule:
+    - cron: "15 0 * * *"
+  workflow_dispatch:
+    inputs:
+      reason:
+        description: "Trigger reason (e.g., manual or drift_detected)"
+        required: false
+        default: "manual"
+
+jobs:
+  train-models:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Run EDA on Hopsworks features
+        env:
+          HOPSWORKS_API_KEY: ${{ secrets.HOPSWORKS_API_KEY }}
+          HOPSWORKS_PROJECT: ${{ secrets.HOPSWORKS_PROJECT }}
+        run: python -m scripts.run_eda --source hopsworks
+
+      - name: Train 3 model families, compute SHAP & update Model Registry
+        env:
+          HOPSWORKS_API_KEY: ${{ secrets.HOPSWORKS_API_KEY }}
+          HOPSWORKS_PROJECT: ${{ secrets.HOPSWORKS_PROJECT }}
+        run: python -m scripts.train --source hopsworks
+
+      - name: Generate daily weather report with updated champions
+        env:
+          HOPSWORKS_API_KEY: ${{ secrets.HOPSWORKS_API_KEY }}
+          HOPSWORKS_PROJECT: ${{ secrets.HOPSWORKS_PROJECT }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          CITY_NAME: ${{ vars.CITY_NAME || 'Lahore' }}
+          CITY_LAT: ${{ vars.CITY_LAT || '31.5204' }}
+          CITY_LON: ${{ vars.CITY_LON || '74.3587' }}
+        run: python -m scripts.run_agents --source hopsworks --mode daily

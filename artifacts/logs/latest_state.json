@@ -1,0 +1,206 @@
+{
+  "run_id": "run_2f2b994e0e",
+  "run_timestamp": "2026-12-07T04:45:29.605147+00:00",
+  "target_timestamp": "2026-12-07T18:00:00+00:00",
+  "mode": "daily",
+  "source": "hopsworks",
+  "local_path": "data/processed/backfill_features.csv",
+  "push_to_hopsworks": true,
+  "auto_retrain": false,
+  "forecasts": {
+    "aqi": 146.7671,
+    "temperature": 13.5863,
+    "precipitation": 0.0,
+    "humidity": 75.4494,
+    "uv_index": 0.0,
+    "wind_speed": 0.8028,
+    "rain_probability": 0.0167,
+    "wind_direction": 31.9
+  },
+  "model_meta": {
+    "aqi": {
+      "model_name": "ridge",
+      "model_family": "classical_ml"
+    },
+    "temperature": {
+      "model_name": "random_forest",
+      "model_family": "classical_ml"
+    },
+    "precipitation": {
+      "model_name": "lstm",
+      "model_family": "deep_learning"
+    },
+    "humidity": {
+      "model_name": "random_forest",
+      "model_family": "classical_ml"
+    },
+    "uv_index": {
+      "model_name": "sarimax",
+      "model_family": "statistical"
+    },
+    "wind_speed": {
+      "model_name": "ridge",
+      "model_family": "classical_ml"
+    },
+    "wind_dir_sin": {
+      "model_name": "sarimax",
+      "model_family": "statistical"
+    },
+    "wind_dir_cos": {
+      "model_name": "ridge",
+      "model_family": "classical_ml"
+    },
+    "rain_probability": {
+      "model_name": "random_forest_classifier",
+      "model_family": "classical_ml"
+    },
+    "wind_direction": {
+      "model_name": "sarimax+ridge",
+      "model_family": "circular_composite"
+    }
+  },
+  "alerts": [],
+  "has_new_alert": false,
+  "weather_report": {
+    "skipped": false,
+    "trigger_reason": "daily_schedule",
+    "headline": "Lahore 24-Hour Weather & Air Quality Outlook (2026-12-07T18:00 UTC)",
+    "report_text": "HEADLINE: Lahore 24-Hour Weather & Air Quality Outlook (2026-12-07T18:00 UTC)\n\nLahore is forecast to experience temperatures around 13.6\u00b0C with relative humidity near 75% over the next 24 hours. Winds are expected at 0.8 m/s from 32\u00b0, with precipitation estimated at 0.00 mm (2% chance of rain) and a UV index of 0.0. Air quality is projected at US AQI 147.\n\nADVISORIES: No hazardous weather alerts are currently active.",
+    "source": "fallback"
+  },
+  "drift_events": [
+    {
+      "log_id": "drf_59d26962eb22",
+      "run_id": "run_2f2b994e0e",
+      "timestamp": "2026-12-07T04:45:29.605147+00:00",
+      "metric": "aqi",
+      "drift_type": "data_drift",
+      "score": 0.1047,
+      "threshold": 2.5,
+      "drifted": false,
+      "action_taken": "none"
+    },
+    {
+      "log_id": "drf_84ff16738884",
+      "run_id": "run_2f2b994e0e",
+      "timestamp": "2026-12-07T04:45:29.605147+00:00",
+      "metric": "temperature",
+      "drift_type": "data_drift",
+      "score": 1.4139,
+      "threshold": 2.5,
+      "drifted": false,
+      "action_taken": "none"
+    },
+    {
+      "log_id": "drf_49da32444704",
+      "run_id": "run_2f2b994e0e",
+      "timestamp": "2026-12-07T04:45:29.605147+00:00",
+      "metric": "precipitation",
+      "drift_type": "data_drift",
+      "score": 0.1197,
+      "threshold": 2.5,
+      "drifted": false,
+      "action_taken": "none"
+    },
+    {
+      "log_id": "drf_d1d51a8a1779",
+      "run_id": "run_2f2b994e0e",
+      "timestamp": "2026-12-07T04:45:29.605147+00:00",
+      "metric": "humidity",
+      "drift_type": "data_drift",
+      "score": 0.6953,
+      "threshold": 2.5,
+      "drifted": false,
+      "action_taken": "none"
+    },
+    {
+      "log_id": "drf_821cb5d8f572",
+      "run_id": "run_2f2b994e0e",
+      "timestamp": "2026-12-07T04:45:29.605147+00:00",
+      "metric": "uv_index",
+      "drift_type": "data_drift",
+      "score": 0.0546,
+      "threshold": 2.5,
+      "drifted": false,
+      "action_taken": "none"
+    },
+    {
+      "log_id": "drf_05653da28a44",
+      "run_id": "run_2f2b994e0e",
+      "timestamp": "2026-12-07T04:45:29.605147+00:00",
+      "metric": "wind_speed",
+      "drift_type": "data_drift",
+      "score": 0.7645,
+      "threshold": 2.5,
+      "drifted": false,
+      "action_taken": "none"
+    },
+    {
+      "log_id": "drf_de7ac59c67ac",
+      "run_id": "run_2f2b994e0e",
+      "timestamp": "2026-12-07T04:45:29.605147+00:00",
+      "metric": "aqi",
+      "drift_type": "model_drift",
+      "score": 0.3393,
+      "threshold": 1.35,
+      "drifted": false,
+      "action_taken": "none"
+    },
+    {
+      "log_id": "drf_7778ab54a724",
+      "run_id": "run_2f2b994e0e",
+      "timestamp": "2026-12-07T04:45:29.605147+00:00",
+      "metric": "temperature",
+      "drift_type": "model_drift",
+      "score": 1.8999,
+      "threshold": 1.35,
+      "drifted": true,
+      "action_taken": "retrain_requested_alert_team"
+    },
+    {
+      "log_id": "drf_6b03a65d026d",
+      "run_id": "run_2f2b994e0e",
+      "timestamp": "2026-12-07T04:45:29.605147+00:00",
+      "metric": "precipitation",
+      "drift_type": "model_drift",
+      "score": 0.3256,
+      "threshold": 1.35,
+      "drifted": false,
+      "action_taken": "none"
+    },
+    {
+      "log_id": "drf_cb4ddcbfa1da",
+      "run_id": "run_2f2b994e0e",
+      "timestamp": "2026-12-07T04:45:29.605147+00:00",
+      "metric": "humidity",
+      "drift_type": "model_drift",
+      "score": 0.9204,
+      "threshold": 1.35,
+      "drifted": false,
+      "action_taken": "none"
+    },
+    {
+      "log_id": "drf_f3685b671302",
+      "run_id": "run_2f2b994e0e",
+      "timestamp": "2026-12-07T04:45:29.605147+00:00",
+      "metric": "uv_index",
+      "drift_type": "model_drift",
+      "score": 2.4348,
+      "threshold": 1.35,
+      "drifted": true,
+      "action_taken": "retrain_requested_alert_team"
+    },
+    {
+      "log_id": "drf_05f53ea27489",
+      "run_id": "run_2f2b994e0e",
+      "timestamp": "2026-12-07T04:45:29.605147+00:00",
+      "metric": "wind_speed",
+      "drift_type": "model_drift",
+      "score": 1.2154,
+      "threshold": 1.35,
+      "drifted": false,
+      "action_taken": "none"
+    }
+  ],
+  "retrain_triggered": true
+}

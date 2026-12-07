@@ -1,0 +1,23 @@
+log_id,run_id,timestamp,agent_name,model,prompt,latency_ms,error,fallback_used
+fail_7bdc76dd11cc,run_adb6e36d92,2026-12-06 17:35:22.804910+00:00,weather_report_agent,llama-3.3-70b-versatile,"Write a concise, engaging 2-paragraph news-style 24-hour weather and air-quality report for Lahore (valid for 2026-12-07T17:00 UTC).
+Forecasts: {""aqi"": 146.015, ""temperature"": 13.5503, ""precipitation"": 0.0, ""humidity"": 72.5684, ""uv_index"": 0.0, ""wind_speed"": 0.7911, ""rain_probability"": 0.0083, ""wind_direction"": 32.5}
+Active Alerts: []
+Start with 'HEADLINE: ...' on the first line.",0.0,GROQ_API_KEY is not configured in environment.,True
+fail_4cbff7ca7e85,run_9fda087133,2026-12-06 18:30:01.488873+00:00,weather_report_agent,llama-3.3-70b-versatile,"Write a concise, engaging 2-paragraph news-style 24-hour weather and air-quality report for Lahore (valid for 2026-12-07T18:00 UTC).
+Forecasts: {""aqi"": 146.7671, ""temperature"": 13.5863, ""precipitation"": 0.0, ""humidity"": 75.4494, ""uv_index"": 0.0, ""wind_speed"": 0.8028, ""rain_probability"": 0.0167, ""wind_direction"": 31.9}
+Active Alerts: []
+Start with 'HEADLINE: ...' on the first line.",0.0,GROQ_API_KEY is not configured in environment.,True
+fail_b4aafe38529b,run_5914869fea,2026-12-07 04:37:44.994170+00:00,weather_report_agent,llama-3.3-70b-versatile,"Write a concise, engaging 2-paragraph news-style 24-hour weather and air-quality report for Lahore (valid for 2026-12-07T18:00 UTC).
+Forecasts: {""aqi"": 146.7671, ""temperature"": 13.5863, ""precipitation"": 0.0, ""humidity"": 75.4494, ""uv_index"": 0.0, ""wind_speed"": 0.8028, ""rain_probability"": 0.0167, ""wind_direction"": 31.9}
+Active Alerts: []
+Start with 'HEADLINE: ...' on the first line.",607.17,"HTTP 404: {""error"":{""message"":""The model `llama-3.3-70b-versatile` does not exist or you do not have access to it."",""type"":""invalid_request_error"",""code"":""model_not_found""}}
+",True
+fail_2abd77026841,run_efe7989a4c,2026-12-07 04:40:45.013944+00:00,weather_report_agent,llama-3.3-70b-versatile,"Write a concise, engaging 2-paragraph news-style 24-hour weather and air-quality report for Lahore (valid for 2026-12-07T18:00 UTC).
+Forecasts: {""aqi"": 146.7671, ""temperature"": 13.5863, ""precipitation"": 0.0, ""humidity"": 75.4494, ""uv_index"": 0.0, ""wind_speed"": 0.8028, ""rain_probability"": 0.0167, ""wind_direction"": 31.9}
+Active Alerts: []
+Start with 'HEADLINE: ...' on the first line.",517.43,"HTTP 404: {""error"":{""message"":""The model `llama-3.3-70b-versatile` does not exist or you do not have access to it."",""type"":""invalid_request_error"",""code"":""model_not_found""}}
+",True
+fail_f43a80d4fc91,run_2f2b994e0e,2026-12-07 04:46:37.028420+00:00,weather_report_agent,openai/gpt-oss-20b,"Write a concise, engaging 2-paragraph news-style 24-hour weather and air-quality report for Lahore (valid for 2026-12-07T18:00 UTC).
+Forecasts: {""aqi"": 146.7671, ""temperature"": 13.5863, ""precipitation"": 0.0, ""humidity"": 75.4494, ""uv_index"": 0.0, ""wind_speed"": 0.8028, ""rain_probability"": 0.0167, ""wind_direction"": 31.9}
+Active Alerts: []
+Start with 'HEADLINE: ...' on the first line.",2538.3,Empty response content from Groq API.,True
