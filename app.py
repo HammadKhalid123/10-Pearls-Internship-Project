@@ -1,5 +1,6 @@
 import json
 from pathlib import Path
+import altair as alt
 import pandas as pd
 import streamlit as st
 
@@ -41,6 +42,14 @@ def _aqi_category(aqi: float) -> str:
 def _wind_compass(deg: float) -> str:
     dirs = ["N", "NE", "E", "SE", "S", "SW", "W", "NW"]
     return dirs[int((deg + 22.5) // 45) % 8]
+
+
+def _fmt_pkt_12h(ts_val) -> str:
+    try:
+        dt = pd.to_datetime(ts_val, utc=True).tz_convert("Asia/Karachi")
+        return dt.strftime("%b %d, %Y %I:%M %p PKT")
+    except Exception:
+        return str(ts_val)
 
 
 # ---------------------------------------------------------------------------
@@ -89,7 +98,7 @@ if not forecast_ledger.empty:
     target_ts = str(run_rows.iloc[-1].get("target_timestamp", target_ts))
 
 st.title(f"🌤️ AgentWeather — {config.CITY_NAME} 24-Hour Forecast & Agent Monitor")
-st.caption(f"Forecast valid for: **{target_ts[:19]} UTC** | Data Mode: **{'Hopsworks' if prefer_hw else 'Local Artifacts'}**")
+st.caption(f"Forecast valid up to: **{_fmt_pkt_12h(target_ts)}** | Data Mode: **{'Hopsworks' if prefer_hw else 'Local Artifacts'}**")
 
 tab_forecast, tab_agents, tab_eda, tab_shap, tab_drift = st.tabs(
     [
@@ -129,26 +138,39 @@ with tab_forecast:
     else:
         st.info("No forecasts logged yet. Run `python -m scripts.run_agents --source local --mode daily --dry-run`.")
 
-    # Full 24-Hour Hour-by-Hour Forecast Curves (+1h to +24h)
+    # Full 24-Hour Hour-by-Hour Forecast Curves (+1h to +24h) in 12-hour AM/PM PKT format
     hourly_curve_path = Path("artifacts/logs/hourly_24h_forecast.csv")
     if hourly_curve_path.exists():
         st.markdown("---")
-        st.subheader("📈 Hour-by-Hour Next 24-Hour Forecast (+1h → +24h)")
+        st.subheader("📈 Hour-by-Hour Next 24-Hour Forecast (+1h → +24h, PKT 12-Hour)")
         hdf = pd.read_csv(hourly_curve_path)
-        hdf["PKT Time"] = pd.to_datetime(hdf["target_timestamp"], utc=True).dt.tz_convert("Asia/Karachi").dt.strftime("%b %d %H:%M")
-        hdf = hdf.set_index("PKT Time")
+        hdf["ts_pkt"] = pd.to_datetime(hdf["target_timestamp"], utc=True).dt.tz_convert("Asia/Karachi")
+        hdf = hdf.sort_values("ts_pkt").reset_index(drop=True)
+        hdf["PKT Time"] = hdf["ts_pkt"].dt.strftime("%b %d, %I:%M %p")
+        time_order = hdf["PKT Time"].tolist()
+
+        def _plot_series(cols: list[str], kind: str = "line"):
+            melted = hdf.melt(id_vars=["PKT Time"], value_vars=cols, var_name="Metric", value_name="Value")
+            base = alt.Chart(melted).encode(
+                x=alt.X("PKT Time:N", sort=time_order, title="Time (PKT 12-Hour)", axis=alt.Axis(labelAngle=-45)),
+                y=alt.Y("Value:Q", title=None),
+                color=alt.Color("Metric:N", legend=alt.Legend(orient="top")),
+                tooltip=["PKT Time", "Metric", alt.Tooltip("Value:Q", format=".2f")],
+            )
+            mark = base.mark_area(opacity=0.45) if kind == "area" else (base.mark_bar() if kind == "bar" else base.mark_line(point=True))
+            return mark.properties(height=270)
 
         g1, g2 = st.columns(2)
         g1.markdown("**Temperature (°C) & Humidity (%)**")
-        g1.line_chart(hdf[["temperature", "humidity"]])
+        g1.altair_chart(_plot_series(["temperature", "humidity"], "line"), width="stretch")
         g2.markdown("**AQI (US) & Wind Speed (m/s)**")
-        g2.line_chart(hdf[["aqi", "wind_speed"]])
+        g2.altair_chart(_plot_series(["aqi", "wind_speed"], "line"), width="stretch")
 
         g3, g4 = st.columns(2)
         g3.markdown("**UV Index**")
-        g3.area_chart(hdf[["uv_index"]])
+        g3.altair_chart(_plot_series(["uv_index"], "area"), width="stretch")
         g4.markdown("**Precipitation (mm) & Rain Probability**")
-        g4.bar_chart(hdf[["precipitation", "rain_probability"]])
+        g4.altair_chart(_plot_series(["precipitation", "rain_probability"], "bar"), width="stretch")
 
     st.markdown("---")
     st.subheader("📰 News-Style Weather Report")
@@ -156,7 +178,7 @@ with tab_forecast:
         latest_rep = weather_reports.iloc[-1]
         st.markdown(f"### {latest_rep.get('headline', 'Weather Outlook')}")
         st.caption(
-            f"Generated: `{str(latest_rep.get('timestamp', ''))[:19]} UTC` | "
+            f"Generated: `{_fmt_pkt_12h(latest_rep.get('timestamp', ''))}` | "
             f"Trigger: `{latest_rep.get('trigger_reason', 'N/A')}` | "
             f"Source: `{latest_rep.get('source', 'N/A')}`"
         )
