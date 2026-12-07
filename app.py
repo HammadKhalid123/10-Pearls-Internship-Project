@@ -110,6 +110,8 @@ with tab_forecast:
         c1, c2, c3, c4, c5, c6 = st.columns(6)
         aqi_val = forecasts.get("aqi", 0.0)
         temp_val = forecasts.get("temperature", 0.0)
+        t_min = latest_state.get("forecasts", {}).get("temperature_min_24h")
+        t_max = latest_state.get("forecasts", {}).get("temperature_max_24h")
         precip_val = forecasts.get("precipitation", 0.0)
         rain_p = forecasts.get("rain_probability", 0.0) * 100.0
         hum_val = forecasts.get("humidity", 0.0)
@@ -117,14 +119,36 @@ with tab_forecast:
         wind_val = forecasts.get("wind_speed", 0.0)
         wdir_val = forecasts.get("wind_direction", 0.0)
 
-        c1.metric("AQI (US)", f"{aqi_val:.0f}", _aqi_category(aqi_val))
-        c2.metric("Temperature", f"{temp_val:.1f} °C")
-        c3.metric("Precipitation", f"{precip_val:.2f} mm", f"Rain prob: {rain_p:.0f}%")
-        c4.metric("Humidity", f"{hum_val:.1f} %")
-        c5.metric("UV Index", f"{uv_val:.2f}")
-        c6.metric("Wind", f"{wind_val:.2f} m/s", f"{wdir_val:.0f}° ({_wind_compass(wdir_val)})")
+        c1.metric("Peak AQI (24h)", f"{aqi_val:.0f}", _aqi_category(aqi_val))
+        temp_delta = f"24h range: {t_min:.1f}–{t_max:.1f} °C" if (t_min is not None and t_max is not None) else None
+        c2.metric("Temperature (+24h)", f"{temp_val:.1f} °C", temp_delta)
+        c3.metric("Precipitation (24h)", f"{precip_val:.2f} mm", f"Max rain prob: {rain_p:.0f}%")
+        c4.metric("Avg Humidity", f"{hum_val:.1f} %")
+        c5.metric("Peak UV Index", f"{uv_val:.2f}")
+        c6.metric("Peak Wind", f"{wind_val:.2f} m/s", f"{wdir_val:.0f}° ({_wind_compass(wdir_val)})")
     else:
         st.info("No forecasts logged yet. Run `python -m scripts.run_agents --source local --mode daily --dry-run`.")
+
+    # Full 24-Hour Hour-by-Hour Forecast Curves (+1h to +24h)
+    hourly_curve_path = Path("artifacts/logs/hourly_24h_forecast.csv")
+    if hourly_curve_path.exists():
+        st.markdown("---")
+        st.subheader("📈 Hour-by-Hour Next 24-Hour Forecast (+1h → +24h)")
+        hdf = pd.read_csv(hourly_curve_path)
+        hdf["PKT Time"] = pd.to_datetime(hdf["target_timestamp"], utc=True).dt.tz_convert("Asia/Karachi").dt.strftime("%b %d %H:%M")
+        hdf = hdf.set_index("PKT Time")
+
+        g1, g2 = st.columns(2)
+        g1.markdown("**Temperature (°C) & Humidity (%)**")
+        g1.line_chart(hdf[["temperature", "humidity"]])
+        g2.markdown("**AQI (US) & Wind Speed (m/s)**")
+        g2.line_chart(hdf[["aqi", "wind_speed"]])
+
+        g3, g4 = st.columns(2)
+        g3.markdown("**UV Index**")
+        g3.area_chart(hdf[["uv_index"]])
+        g4.markdown("**Precipitation (mm) & Rain Probability**")
+        g4.bar_chart(hdf[["precipitation", "rain_probability"]])
 
     st.markdown("---")
     st.subheader("📰 News-Style Weather Report")

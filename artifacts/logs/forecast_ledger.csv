@@ -47,3 +47,11 @@ fc_41d9e7a771a3,run_2c2509f200,2026-12-07 06:06:32.259518+00:00,2026-12-07T18:00
 fc_fca2da727acc,run_2c2509f200,2026-12-07 06:06:32.259518+00:00,2026-12-07T18:00:00+00:00,wind_speed,0.8028,ridge,classical_ml
 fc_a33327a2ef83,run_2c2509f200,2026-12-07 06:06:32.259518+00:00,2026-12-07T18:00:00+00:00,rain_probability,0.0167,random_forest_classifier,classical_ml
 fc_cdfa72066e3f,run_2c2509f200,2026-12-07 06:06:32.259518+00:00,2026-12-07T18:00:00+00:00,wind_direction,31.9,sarimax+ridge,circular_composite
+fc_a300abc4547b,run_e02a2f77de,2026-12-07 06:23:54.683060+00:00,2026-12-08T06:00:00+00:00,aqi,228.98,ridge,classical_ml
+fc_f6b24e57abeb,run_e02a2f77de,2026-12-07 06:23:54.683060+00:00,2026-12-08T06:00:00+00:00,temperature,17.58,random_forest,classical_ml
+fc_4a9ea17e69b8,run_e02a2f77de,2026-12-07 06:23:54.683060+00:00,2026-12-08T06:00:00+00:00,precipitation,0.005,lstm,deep_learning
+fc_d18e7fea7e82,run_e02a2f77de,2026-12-07 06:23:54.683060+00:00,2026-12-08T06:00:00+00:00,rain_probability,0.025,random_forest_classifier,classical_ml
+fc_18650eeadc7b,run_e02a2f77de,2026-12-07 06:23:54.683060+00:00,2026-12-08T06:00:00+00:00,humidity,69.81,random_forest,classical_ml
+fc_af8ce06ef58f,run_e02a2f77de,2026-12-07 06:23:54.683060+00:00,2026-12-08T06:00:00+00:00,uv_index,3.25,sarimax,statistical
+fc_d15925bac13c,run_e02a2f77de,2026-12-07 06:23:54.683060+00:00,2026-12-08T06:00:00+00:00,wind_speed,1.18,ridge,classical_ml
+fc_6a2787a3f405,run_e02a2f77de,2026-12-07 06:23:54.683060+00:00,2026-12-08T06:00:00+00:00,wind_direction,220.9,sarimax+ridge,circular_composite

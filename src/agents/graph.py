@@ -79,56 +79,77 @@ def _load_manifest() -> dict:
 # ---------------------------------------------------------------------------
 def forecast_node(state: AgentState) -> AgentState:
     df = _load_feature_df(state)
-    latest_row = df.iloc[[-1]]
-    context_df = df.iloc[:-1].tail(48)
+    # Use the newest 24 hours (which have no target yet) to forecast the full next 24 hours (+1h .. +24h)
+    forecast_input = df.tail(24).reset_index(drop=True)
+    context_df = df.iloc[:-len(forecast_input)].tail(48)
 
-    latest_ts = pd.Timestamp(latest_row["timestamp"].iloc[0])
-    target_ts = latest_ts + pd.Timedelta(hours=24)
+    target_timestamps = pd.to_datetime(forecast_input["timestamp"], utc=True) + pd.Timedelta(hours=24)
+    latest_target_ts = pd.Timestamp(target_timestamps.iloc[-1])
     manifest = _load_manifest()
     prefer_hw = state.get("source") == "hopsworks"
 
-    forecasts: dict[str, float] = {}
+    hourly_df = pd.DataFrame({"target_timestamp": target_timestamps.astype(str)})
     model_meta: dict[str, dict[str, Any]] = {}
-    ledger_records: list[dict] = []
 
     all_targets = PRIMARY_METRICS + ["wind_dir_sin", "wind_dir_cos", "rain_flag"]
     for m in all_targets:
         model = load_champion_model(m, prefer_hopsworks=prefer_hw)
-        pred_val = float(model.predict(latest_row, context_df=context_df)[-1])
+        preds = np.asarray(model.predict(forecast_input, context_df=context_df), dtype=float)
 
         if m in ("aqi", "precipitation", "uv_index", "wind_speed"):
-            pred_val = max(0.0, pred_val)
+            preds = np.clip(preds, 0.0, None)
         elif m == "humidity":
-            pred_val = float(np.clip(pred_val, 0.0, 100.0))
+            preds = np.clip(preds, 0.0, 100.0)
         elif m == "rain_flag":
-            pred_val = float(np.clip(pred_val, 0.0, 1.0))
+            preds = np.clip(preds, 0.0, 1.0)
 
         key = "rain_probability" if m == "rain_flag" else m
-        forecasts[key] = round(pred_val, 4)
+        hourly_df[key] = np.round(preds, 4)
         meta = manifest.get(m, {})
         model_meta[key] = {
             "model_name": meta.get("model_name", getattr(model, "name", "unknown")),
             "model_family": meta.get("model_family", getattr(model, "family", "unknown")),
         }
 
-    # Reconstruct circular wind direction (0-360 deg)
-    w_sin = forecasts.pop("wind_dir_sin", 0.0)
-    w_cos = forecasts.pop("wind_dir_cos", 1.0)
-    forecasts["wind_direction"] = round(float(np.degrees(np.arctan2(w_sin, w_cos)) % 360.0), 1)
+    # Reconstruct circular wind direction (0-360 deg) for all 24 hours
+    w_sin = hourly_df.pop("wind_dir_sin").to_numpy(dtype=float)
+    w_cos = hourly_df.pop("wind_dir_cos").to_numpy(dtype=float)
+    hourly_df["wind_direction"] = np.round(np.degrees(np.arctan2(w_sin, w_cos)) % 360.0, 1)
     model_meta["wind_direction"] = {
         "model_name": f"{model_meta.get('wind_dir_sin', {}).get('model_name', 'sin')}+{model_meta.get('wind_dir_cos', {}).get('model_name', 'cos')}",
         "model_family": "circular_composite",
     }
 
-    for metric, val in forecasts.items():
+    # Save full 24-hour hourly forecast curve locally for dashboard charts
+    curve_path = Path("artifacts/logs/hourly_24h_forecast.csv")
+    curve_path.parent.mkdir(parents=True, exist_ok=True)
+    hourly_df.to_csv(curve_path, index=False)
+
+    # Latest +24h point forecast + 24h peak/summary for alerts & ledger
+    forecasts: dict[str, float] = {
+        "aqi": round(float(hourly_df["aqi"].max()), 2),
+        "temperature": round(float(hourly_df["temperature"].iloc[-1]), 2),
+        "temperature_min_24h": round(float(hourly_df["temperature"].min()), 2),
+        "temperature_max_24h": round(float(hourly_df["temperature"].max()), 2),
+        "precipitation": round(float(hourly_df["precipitation"].sum()), 3),
+        "rain_probability": round(float(hourly_df["rain_probability"].max()), 4),
+        "humidity": round(float(hourly_df["humidity"].mean()), 2),
+        "uv_index": round(float(hourly_df["uv_index"].max()), 2),
+        "wind_speed": round(float(hourly_df["wind_speed"].max()), 2),
+        "wind_direction": round(float(hourly_df["wind_direction"].iloc[-1]), 1),
+    }
+
+    ledger_records: list[dict] = []
+    ledger_metrics = ["aqi", "temperature", "precipitation", "rain_probability", "humidity", "uv_index", "wind_speed", "wind_direction"]
+    for metric in ledger_metrics:
         ledger_records.append(
             {
                 "log_id": make_log_id("fc"),
                 "run_id": state["run_id"],
                 "timestamp": state["run_timestamp"],
-                "target_timestamp": target_ts.isoformat(),
+                "target_timestamp": latest_target_ts.isoformat(),
                 "metric": metric,
-                "forecast": float(val),
+                "forecast": float(forecasts[metric]),
                 "model_name": model_meta.get(metric, {}).get("model_name", "unknown"),
                 "model_family": model_meta.get(metric, {}).get("model_family", "unknown"),
             }
@@ -141,7 +162,7 @@ def forecast_node(state: AgentState) -> AgentState:
     )
 
     return {
-        "target_timestamp": target_ts.isoformat(),
+        "target_timestamp": latest_target_ts.isoformat(),
         "forecasts": forecasts,
         "model_meta": model_meta,
     }
