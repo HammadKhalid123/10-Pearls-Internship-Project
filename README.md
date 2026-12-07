@@ -8,7 +8,7 @@ An end-to-end serverless machine learning and agentic forecasting system that pr
 - **UV Index**
 - **Wind** (Speed m/s + Circular Direction °)
 
-> **Live Dashboard URL:** _Deploy `app.py` on Streamlit Community Cloud and paste the public URL here._  
+> **Live Dashboard URL:** https://10-pearls-internship-project-hammadkhalid.streamlit.app  
 > **Project Report:** See [REPORT.md](REPORT.md) for data sources, imputation, model benchmarks, issues & fixes, and agent performance.
 
 ---
