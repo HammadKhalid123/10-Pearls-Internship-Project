@@ -42,3 +42,11 @@ Lahore is forecast to experience temperatures around 13.6°C with relative humid
 
 ADVISORIES: No hazardous weather alerts are currently active.",2538.3,failed,Empty response content from Groq API.
 llm_723127b69803,test_groq,2026-12-07 04:48:16.733570+00:00,weather_report_agent,openai/gpt-oss-20b,"Write a 2-sentence news weather briefing for Lahore: Temp 13.6C, AQI 147, Humidity 75%. Start with HEADLINE:","HEADLINE: Lahore faces moderate temperatures with a 13.6 °C day, while air quality remains a concern at AQI 147 and humidity hovers at 75%. Residents are advised to limit outdoor activities, especially those with respiratory sensitivities, and to stay hydrated.",1191.65,success,
+llm_574caad8ae1d,run_2c2509f200,2026-12-07 06:07:15.508985+00:00,weather_report_agent,openai/gpt-oss-20b,"Write a concise, engaging 2-paragraph news-style 24-hour weather and air-quality report for Lahore (valid for 2026-12-07T18:00 UTC).
+Forecasts: {""aqi"": 146.7671, ""temperature"": 13.5863, ""precipitation"": 0.0, ""humidity"": 75.4494, ""uv_index"": 0.0, ""wind_speed"": 0.8028, ""rain_probability"": 0.0167, ""wind_direction"": 31.9}
+Active Alerts: []
+Start with 'HEADLINE: ...' on the first line.","HEADLINE: Lahore Enjoys Mild, Clear Evening with Moderate Air‑Quality Levels  
+
+Lahore’s skies remain cloud‑free as the city settles into a cool 13.6 °C evening. With only a 1.7 % chance of rain and wind barely nudging at 0.8 m/s from the north‑east, residents can expect a calm night. Humidity hovers around 75 %, keeping the air noticeably damp but comfortable for most activities. The UV index is zero, reflecting the absence of sunshine after sunset, while the air‑quality index sits at 146.8, placing it in the “moderate” category—suitable for outdoor exercise but caution advised for those with respiratory sensitivities.
+
+Air‑quality monitoring shows no active alerts, and the particulate matter levels remain within acceptable limits for the region. As the city winds down, the temperature is expected to dip slightly overnight, but no significant weather changes are forecasted for the next 24 hours. Residents can enjoy a pleasant evening, with clear skies and mild conditions continuing into tomorrow.",1172.37,success,

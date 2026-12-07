@@ -1,6 +1,6 @@
 {
-  "run_id": "run_2f2b994e0e",
-  "run_timestamp": "2026-12-07T04:45:29.605147+00:00",
+  "run_id": "run_2c2509f200",
+  "run_timestamp": "2026-12-07T06:06:32.259518+00:00",
   "target_timestamp": "2026-12-07T18:00:00+00:00",
   "mode": "daily",
   "source": "hopsworks",
@@ -64,15 +64,15 @@
   "weather_report": {
     "skipped": false,
     "trigger_reason": "daily_schedule",
-    "headline": "Lahore 24-Hour Weather & Air Quality Outlook (2026-12-07T18:00 UTC)",
-    "report_text": "HEADLINE: Lahore 24-Hour Weather & Air Quality Outlook (2026-12-07T18:00 UTC)\n\nLahore is forecast to experience temperatures around 13.6\u00b0C with relative humidity near 75% over the next 24 hours. Winds are expected at 0.8 m/s from 32\u00b0, with precipitation estimated at 0.00 mm (2% chance of rain) and a UV index of 0.0. Air quality is projected at US AQI 147.\n\nADVISORIES: No hazardous weather alerts are currently active.",
-    "source": "fallback"
+    "headline": "Lahore Enjoys Mild, Clear Evening with Moderate Air\u2011Quality Levels",
+    "report_text": "HEADLINE: Lahore Enjoys Mild, Clear Evening with Moderate Air\u2011Quality Levels  \n\nLahore\u2019s skies remain cloud\u2011free as the city settles into a cool 13.6\u202f\u00b0C evening. With only a 1.7\u202f% chance of rain and wind barely nudging at 0.8\u202fm/s from the north\u2011east, residents can expect a calm night. Humidity hovers around 75\u202f%, keeping the air noticeably damp but comfortable for most activities. The UV index is zero, reflecting the absence of sunshine after sunset, while the air\u2011quality index sits at 146.8, placing it in the \u201cmoderate\u201d category\u2014suitable for outdoor exercise but caution advised for those with respiratory sensitivities.\n\nAir\u2011quality monitoring shows no active alerts, and the particulate matter levels remain within acceptable limits for the region. As the city winds down, the temperature is expected to dip slightly overnight, but no significant weather changes are forecasted for the next 24\u202fhours. Residents can enjoy a pleasant evening, with clear skies and mild conditions continuing into tomorrow.",
+    "source": "llm"
   },
   "drift_events": [
     {
-      "log_id": "drf_59d26962eb22",
-      "run_id": "run_2f2b994e0e",
-      "timestamp": "2026-12-07T04:45:29.605147+00:00",
+      "log_id": "drf_9ffdaeda920a",
+      "run_id": "run_2c2509f200",
+      "timestamp": "2026-12-07T06:06:32.259518+00:00",
       "metric": "aqi",
       "drift_type": "data_drift",
       "score": 0.1047,
@@ -81,9 +81,9 @@
       "action_taken": "none"
     },
     {
-      "log_id": "drf_84ff16738884",
-      "run_id": "run_2f2b994e0e",
-      "timestamp": "2026-12-07T04:45:29.605147+00:00",
+      "log_id": "drf_f448fb74ee34",
+      "run_id": "run_2c2509f200",
+      "timestamp": "2026-12-07T06:06:32.259518+00:00",
       "metric": "temperature",
       "drift_type": "data_drift",
       "score": 1.4139,
@@ -92,9 +92,9 @@
       "action_taken": "none"
     },
     {
-      "log_id": "drf_49da32444704",
-      "run_id": "run_2f2b994e0e",
-      "timestamp": "2026-12-07T04:45:29.605147+00:00",
+      "log_id": "drf_4415a58dddd1",
+      "run_id": "run_2c2509f200",
+      "timestamp": "2026-12-07T06:06:32.259518+00:00",
       "metric": "precipitation",
       "drift_type": "data_drift",
       "score": 0.1197,
@@ -103,9 +103,9 @@
       "action_taken": "none"
     },
     {
-      "log_id": "drf_d1d51a8a1779",
-      "run_id": "run_2f2b994e0e",
-      "timestamp": "2026-12-07T04:45:29.605147+00:00",
+      "log_id": "drf_82a49280215d",
+      "run_id": "run_2c2509f200",
+      "timestamp": "2026-12-07T06:06:32.259518+00:00",
       "metric": "humidity",
       "drift_type": "data_drift",
       "score": 0.6953,
@@ -114,9 +114,9 @@
       "action_taken": "none"
     },
     {
-      "log_id": "drf_821cb5d8f572",
-      "run_id": "run_2f2b994e0e",
-      "timestamp": "2026-12-07T04:45:29.605147+00:00",
+      "log_id": "drf_fda3de194a31",
+      "run_id": "run_2c2509f200",
+      "timestamp": "2026-12-07T06:06:32.259518+00:00",
       "metric": "uv_index",
       "drift_type": "data_drift",
       "score": 0.0546,
@@ -125,9 +125,9 @@
       "action_taken": "none"
     },
     {
-      "log_id": "drf_05653da28a44",
-      "run_id": "run_2f2b994e0e",
-      "timestamp": "2026-12-07T04:45:29.605147+00:00",
+      "log_id": "drf_2509bb356f02",
+      "run_id": "run_2c2509f200",
+      "timestamp": "2026-12-07T06:06:32.259518+00:00",
       "metric": "wind_speed",
       "drift_type": "data_drift",
       "score": 0.7645,
@@ -136,9 +136,9 @@
       "action_taken": "none"
     },
     {
-      "log_id": "drf_de7ac59c67ac",
-      "run_id": "run_2f2b994e0e",
-      "timestamp": "2026-12-07T04:45:29.605147+00:00",
+      "log_id": "drf_db5958b60504",
+      "run_id": "run_2c2509f200",
+      "timestamp": "2026-12-07T06:06:32.259518+00:00",
       "metric": "aqi",
       "drift_type": "model_drift",
       "score": 0.3393,
@@ -147,9 +147,9 @@
       "action_taken": "none"
     },
     {
-      "log_id": "drf_7778ab54a724",
-      "run_id": "run_2f2b994e0e",
-      "timestamp": "2026-12-07T04:45:29.605147+00:00",
+      "log_id": "drf_09abc9db47a9",
+      "run_id": "run_2c2509f200",
+      "timestamp": "2026-12-07T06:06:32.259518+00:00",
       "metric": "temperature",
       "drift_type": "model_drift",
       "score": 1.8999,
@@ -158,9 +158,9 @@
       "action_taken": "retrain_requested_alert_team"
     },
     {
-      "log_id": "drf_6b03a65d026d",
-      "run_id": "run_2f2b994e0e",
-      "timestamp": "2026-12-07T04:45:29.605147+00:00",
+      "log_id": "drf_32fa46485007",
+      "run_id": "run_2c2509f200",
+      "timestamp": "2026-12-07T06:06:32.259518+00:00",
       "metric": "precipitation",
       "drift_type": "model_drift",
       "score": 0.3256,
@@ -169,9 +169,9 @@
       "action_taken": "none"
     },
     {
-      "log_id": "drf_cb4ddcbfa1da",
-      "run_id": "run_2f2b994e0e",
-      "timestamp": "2026-12-07T04:45:29.605147+00:00",
+      "log_id": "drf_19b4dc0fb8e3",
+      "run_id": "run_2c2509f200",
+      "timestamp": "2026-12-07T06:06:32.259518+00:00",
       "metric": "humidity",
       "drift_type": "model_drift",
       "score": 0.9204,
@@ -180,9 +180,9 @@
       "action_taken": "none"
     },
     {
-      "log_id": "drf_f3685b671302",
-      "run_id": "run_2f2b994e0e",
-      "timestamp": "2026-12-07T04:45:29.605147+00:00",
+      "log_id": "drf_18e163c5d60a",
+      "run_id": "run_2c2509f200",
+      "timestamp": "2026-12-07T06:06:32.259518+00:00",
       "metric": "uv_index",
       "drift_type": "model_drift",
       "score": 2.4348,
@@ -191,9 +191,9 @@
       "action_taken": "retrain_requested_alert_team"
     },
     {
-      "log_id": "drf_05f53ea27489",
-      "run_id": "run_2f2b994e0e",
-      "timestamp": "2026-12-07T04:45:29.605147+00:00",
+      "log_id": "drf_1a5f8694c3a7",
+      "run_id": "run_2c2509f200",
+      "timestamp": "2026-12-07T06:06:32.259518+00:00",
       "metric": "wind_speed",
       "drift_type": "model_drift",
       "score": 1.2154,

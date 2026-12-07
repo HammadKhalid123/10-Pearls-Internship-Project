@@ -8,6 +8,33 @@ from src.monitoring.logger import make_log_id, utc_now, write_log_records
 GROQ_API_URL = "https://api.groq.com/openai/v1/chat/completions"
 
 
+def _call_gemini(prompt: str, system_prompt: str, timeout: int) -> tuple[str, str]:
+    """Optional secondary LLM fallback using Google Gemini REST API."""
+    if not config.GEMINI_API_KEY:
+        return "", "GEMINI_API_KEY not configured."
+    try:
+        url = (
+            f"https://generativelanguage.googleapis.com/v1beta/models/"
+            f"{config.GEMINI_MODEL}:generateContent"
+        )
+        resp = requests.post(
+            url,
+            params={"key": config.GEMINI_API_KEY},
+            json={
+                "system_instruction": {"parts": [{"text": system_prompt}]},
+                "contents": [{"parts": [{"text": prompt}]}],
+            },
+            timeout=timeout,
+        )
+        if resp.status_code != 200:
+            return "", f"Gemini HTTP {resp.status_code}: {resp.text[:250]}"
+        data = resp.json()
+        text = data["candidates"][0]["content"]["parts"][0]["text"].strip()
+        return (text, "") if text else ("", "Empty Gemini response.")
+    except Exception as e:
+        return "", f"Gemini {type(e).__name__}: {e}"
+
+
 def call_llm_with_fallback(
     agent_name: str,
     run_id: str,
@@ -86,6 +113,32 @@ def call_llm_with_fallback(
             push_to_hopsworks=push_to_hopsworks,
         )
         return response_text, "llm"
+
+    # Secondary LLM fallback (Gemini) before deterministic rule-based fallback
+    if status != "success" and config.GEMINI_API_KEY:
+        gem_text, gem_err = _call_gemini(prompt, system_prompt, timeout)
+        if gem_text:
+            latency_ms = round((time.perf_counter() - t0) * 1000.0, 2)
+            write_log_records(
+                "agent_call_logs",
+                [
+                    {
+                        "log_id": log_id,
+                        "run_id": run_id,
+                        "timestamp": ts,
+                        "agent_name": agent_name,
+                        "model": config.GEMINI_MODEL,
+                        "prompt": prompt[:2000],
+                        "response": gem_text[:2000],
+                        "latency_ms": latency_ms,
+                        "status": "success",
+                        "error": f"primary_groq_failed: {error_msg[:200]}",
+                    }
+                ],
+                push_to_hopsworks=push_to_hopsworks,
+            )
+            return gem_text, "llm_gemini_fallback"
+        error_msg = f"{error_msg} | {gem_err}"
 
     # Log failure in BOTH agent_call_logs and agent_failure_logs, then invoke fallback
     fallback_text = fallback_fn()

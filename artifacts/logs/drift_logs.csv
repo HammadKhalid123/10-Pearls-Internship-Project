@@ -47,3 +47,15 @@ drf_6b03a65d026d,run_2f2b994e0e,2026-12-07 04:45:29.605147+00:00,precipitation,m
 drf_cb4ddcbfa1da,run_2f2b994e0e,2026-12-07 04:45:29.605147+00:00,humidity,model_drift,0.9204,1.35,False,none
 drf_f3685b671302,run_2f2b994e0e,2026-12-07 04:45:29.605147+00:00,uv_index,model_drift,2.4348,1.35,True,retrain_requested_alert_team
 drf_05f53ea27489,run_2f2b994e0e,2026-12-07 04:45:29.605147+00:00,wind_speed,model_drift,1.2154,1.35,False,none
+drf_9ffdaeda920a,run_2c2509f200,2026-12-07 06:06:32.259518+00:00,aqi,data_drift,0.1047,2.5,False,none
+drf_f448fb74ee34,run_2c2509f200,2026-12-07 06:06:32.259518+00:00,temperature,data_drift,1.4139,2.5,False,none
+drf_4415a58dddd1,run_2c2509f200,2026-12-07 06:06:32.259518+00:00,precipitation,data_drift,0.1197,2.5,False,none
+drf_82a49280215d,run_2c2509f200,2026-12-07 06:06:32.259518+00:00,humidity,data_drift,0.6953,2.5,False,none
+drf_fda3de194a31,run_2c2509f200,2026-12-07 06:06:32.259518+00:00,uv_index,data_drift,0.0546,2.5,False,none
+drf_2509bb356f02,run_2c2509f200,2026-12-07 06:06:32.259518+00:00,wind_speed,data_drift,0.7645,2.5,False,none
+drf_db5958b60504,run_2c2509f200,2026-12-07 06:06:32.259518+00:00,aqi,model_drift,0.3393,1.35,False,none
+drf_09abc9db47a9,run_2c2509f200,2026-12-07 06:06:32.259518+00:00,temperature,model_drift,1.8999,1.35,True,retrain_requested_alert_team
+drf_32fa46485007,run_2c2509f200,2026-12-07 06:06:32.259518+00:00,precipitation,model_drift,0.3256,1.35,False,none
+drf_19b4dc0fb8e3,run_2c2509f200,2026-12-07 06:06:32.259518+00:00,humidity,model_drift,0.9204,1.35,False,none
+drf_18e163c5d60a,run_2c2509f200,2026-12-07 06:06:32.259518+00:00,uv_index,model_drift,2.4348,1.35,True,retrain_requested_alert_team
+drf_1a5f8694c3a7,run_2c2509f200,2026-12-07 06:06:32.259518+00:00,wind_speed,model_drift,1.2154,1.35,False,none
